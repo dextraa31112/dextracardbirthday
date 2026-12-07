@@ -26,9 +26,14 @@ function loadSavedCardData(): CardData {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_CARD_DATA;
     const parsed = JSON.parse(raw) as Partial<CardData>;
+    const recipient =
+      parsed.recipient === 'Clarissa Sayang' ? DEFAULT_CARD_DATA.recipient : parsed.recipient;
+    const sender = parsed.sender === 'Dextra' ? DEFAULT_CARD_DATA.sender : parsed.sender;
     return {
       ...DEFAULT_CARD_DATA,
       ...parsed,
+      ...(recipient !== undefined ? { recipient } : {}),
+      ...(sender !== undefined ? { sender } : {}),
       photos:
         Array.isArray(parsed.photos) && parsed.photos.length === 3
           ? parsed.photos.map((p, idx) => ({

@@ -133,8 +133,8 @@ export const DEFAULT_PHOTOS: PhotoItem[] = [
 ];
 
 export const DEFAULT_CARD_DATA: CardData = {
-  recipient: 'Clarissa Sayang',
-  sender: 'Dextra',
+  recipient: 'My Girl',
+  sender: 'My Boy',
   date: '14 Desember 2026 · Happy 22nd Birthday',
   headline: 'Selamat Ulang Tahun, Semestaku!',
   subtitle: 'Terima kasih sudah menjadi alasan paling indah di balik senyumku setiap hari.',
